@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SENA - Guía de Aprendizaje Interactiva: Mantenimiento de Cómputo</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts para excelente legibilidad -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    /* Estilos personalizados para accesibilidad DUA (Diseño Universal para el Aprendizaje) */
+    .focus-ring:focus {
+      outline: 3px solid #10b981;
+      outline-offset: 2px;
+    }
+    /* Animación del pulso de advertencia en el Desafío */
+    @keyframes alert-pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+    .challenge-pulse {
+      animation: alert-pulse 3s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col justify-between selection:bg-emerald-200">
+
+  <!-- ==================== CABECERA Y CONTROL DE AVANCE ==================== -->
+  <header class="bg-slate-900 text-white shadow-xl sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <!-- Logo Icono SENA -->
+        <div class="bg-emerald-500 p-2.5 rounded-xl shadow-lg shadow-emerald-500/30">
+          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+          </svg>
+        </div>
+        <div>
+          <span class="text-xs uppercase tracking-widest text-emerald-400 font-bold block">SENA • TECNOLOGÍA EN SISTEMAS</span>
+          <h1 class="text-lg font-extrabold tracking-tight">Mantenimiento de Cómputo</h1>
+        </div>
+      </div>
+      
+      <!-- Marcador de Puntos Globales -->
+      <div class="flex items-center gap-6">
+        <div class="bg-slate-800/80 px-4 py-2 rounded-xl border border-slate-700/50 flex items-center gap-2">
+          <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+          </svg>
+          <span class="text-sm font-semibold">Puntaje: <span id="score-val" class="text-yellow-400 font-bold">0</span>/100 XP</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Barra de Progreso de la Sesión de 30 minutos -->
+    <div class="w-full bg-slate-800 h-2" role="progressbar" aria-label="Progreso de la sesión" id="session-progress-container">
+      <div id="session-progress-bar" class="bg-emerald-500 h-full transition-all duration-500 ease-out" style="width: 25%"></div>
+    </div>
+  </header>
+
+  <!-- ==================== CONTENEDOR PRINCIPAL ==================== -->
+  <main class="max-w-6xl mx-auto px-4 py-8 flex-grow w-full">
+    
+    <!-- Botones de Navegación de Micro-Módulos -->
+    <nav class="flex flex-wrap md:flex-nowrap gap-2 mb-8 bg-white p-2 rounded-2xl shadow-sm border border-slate-100" aria-label="Pasos de aprendizaje">
+      <button onclick="changeSection(1)" id="btn-sec-1" class="w-full py-3 px-4 rounded-xl font-bold text-sm transition-all duration-300 focus-ring flex items-center justify-center gap-2 bg-emerald-500 text-white shadow-md shadow-emerald-500/10">
+        <span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center text-xs">1</span>
+        El Reto (5 min)
+      </button>
+      <button onclick="changeSection(2)" id="btn-sec-2" class="w-full py-3 px-4 rounded-xl font-bold text-sm transition-all duration-300 focus-ring flex items-center justify-center gap-2 bg-slate-100 text-slate-600 hover:bg-slate-200/75">
+        <span class="w-5 h-5 rounded-full bg-slate-300 flex items-center justify-center text-xs">2</span>
+        El Contenido (10 min)
+      </button>
+      <button onclick="changeSection(3)" id="btn-sec-3" class="w-full py-3 px-4 rounded-xl font-bold text-sm transition-all duration-300 focus-ring flex items-center justify-center gap-2 bg-slate-100 text-slate-600 hover:bg-slate-200/75">
+        <span class="w-5 h-5 rounded-full bg-slate-300 flex items-center justify-center text-xs">3</span>
+        La Aplicación (10 min)
+      </button>
+      <button onclick="changeSection(4)" id="btn-sec-4" class="w-full py-3 px-4 rounded-xl font-bold text-sm transition-all duration-300 focus-ring flex items-center justify-center gap-2 bg-slate-100 text-slate-600 hover:bg-slate-200/75">
+        <span class="w-5 h-5 rounded-full bg-slate-300 flex items-center justify-center text-xs">4</span>
+        Evaluación (5 min)
+      </button>
+    </nav>
+
+    <!-- ==================== MICRO 1: EL RETO (5 MIN) ==================== -->
+    <!-- MOMENTO 1: Captar la atención | MOMENTO 3: Evocar conocimientos previos -->
+    <section id="section-1" class="transition-opacity duration-300">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 bg-emerald-100 text-emerald-800 px-3 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+            Situación Problema Real
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
+            ¿Puedes salvar la operación de una PYME antes de que el servidor colapse?
+          </h2>
+          <p class="text-slate-600 text-lg leading-relaxed">
+            Imagina que eres el Técnico de Soporte en un centro de distribución. El servidor local que controla la facturación y los despachos ha comenzado a emitir un pitido intermitente, su rendimiento cayó un 70% y el ventilador suena como una turbina. El polvo acumulado en la sala de servidores está actuando como un aislante térmico extremo.
+          </p>
+          
+          <!-- Alerta del Reto -->
+          <div class="challenge-pulse bg-amber-50 border-l-4 border-amber-500 p-5 rounded-r-2xl shadow-sm space-y-3">
+            <div class="flex items-center gap-3">
+              <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+              </svg>
+              <h3 class="font-extrabold text-amber-900">EL DESAFÍO DEL DÍA</h3>
+            </div>
+            <p class="text-sm text-amber-800 leading-relaxed">
+              Debes realizar una intervención de urgencia aplicando **Mantenimiento Físico (Hardware) y Lógico (Software)**. Si fallas en el orden de los procedimientos o usas mal los insumos, podrías quemar la placa madre por estática (ESD) o corromper el sistema operativo de facturación. ¿Asumes el reto?
+            </p>
+          </div>
+          
+          <!-- Evocar conocimientos previos de forma amena -->
+          <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm space-y-4">
+            <h4 class="font-bold text-slate-800 font-sans">Antes de empezar, conecta con lo que ya sabes:</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-3 bg-slate-50 rounded-xl text-sm text-slate-600 flex items-center gap-2">
+                <span class="text-emerald-500 font-bold">✓</span> ¿Sabías que el aire comprimido mal usado puede congelar componentes?
+              </div>
+              <div class="p-3 bg-slate-50 rounded-xl text-sm text-slate-600 flex items-center gap-2">
+                <span class="text-emerald-500 font-bold">✓</span> La estática acumulada en tu cuerpo es suficiente para fundir una memoria RAM.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Ilustración Técnica SVG limpia + Bloque de Video -->
+        <div class="lg:col-span-5 flex flex-col gap-6 justify-center">
+          <!-- Ilustración de Hardware -->
+          <div class="relative bg-white p-6 rounded-3xl border border-slate-100 shadow-xl">
+            <div class="absolute inset-0 bg-emerald-500/5 rounded-full blur-3xl"></div>
+            <!-- SVG Representativo de CPU Mantenimiento -->
+            <svg class="w-full max-w-[200px] h-auto text-slate-800 mx-auto" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Chasis de Computador -->
+              <rect x="40" y="30" width="120" height="140" rx="10" fill="#1e293b" />
+              <rect x="50" y="40" width="100" height="120" rx="6" fill="#0f172a" />
+              <!-- Tarjeta Madre Interior -->
+              <rect x="60" y="50" width="80" height="100" rx="4" fill="#065f46" />
+              <!-- Ventilador cooler con movimiento giratorio simulado -->
+              <circle cx="100" cy="100" r="22" fill="#334155" class="animate-spin" style="animation-duration: 10s;" />
+              <path d="M100 80 L100 120 M80 100 L120 100" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" />
+              <circle cx="100" cy="100" r="8" fill="#cbd5e1" />
+              <!-- Insumo Limpieza Blower -->
+              <path d="M150 140 L170 120" stroke="#f59e0b" stroke-width="8" stroke-linecap="round" />
+              <circle cx="150" cy="140" r="10" fill="#f59e0b" />
+              <!-- Rayos Estática Advertencia -->
+              <path d="M165 40 L155 55 L170 55 L160 70" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="animate-pulse" />
+            </svg>
+            <div class="text-center mt-3">
+              <span class="text-[10px] text-slate-400 font-mono block">ESTADO DEL SERVIDOR</span>
+              <span class="text-xs text-red-500 font-bold animate-pulse">ALERTA: SOBRECALENTAMIENTO (89°C)</span>
+            </div>
+          </div>
+
+          <!-- Video de Aprendizajes Previos (MOMENTO 3: Evocar conocimientos previos) -->
+          <div class="bg-white p-5 rounded-3xl border border-slate-100 shadow-xl space-y-3">
+            <h4 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+              <svg class="w-5 h-5 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              Aprendizajes previos
+            </h4>
+            <div class="relative rounded-2xl overflow-hidden bg-slate-950 aspect-video shadow-inner border border-slate-200">
+              <video class="w-full h-full object-cover" controls preload="metadata" poster="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'><rect width='100%' height='100%' fill='%231e293b'/><polygon points='40,30 70,50 40,70' fill='%2310b981'/></svg>">
+                <source src="Videos/Como hacerle MANTENIMIENTO a tu PC paso a paso.webm" type="video/webm">
+                Tu navegador no soporta la reproducción de este video en formato WebM.
+              </video>
+            </div>
+            <p class="text-[11px] text-slate-500 leading-relaxed text-center">
+              Recomendado: Visualiza este video introductorio de guía técnica antes de avanzar a la sección de simulación.
+            </p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Botón de Acción Siguiente -->
+      <div class="mt-12 flex justify-end">
+        <button onclick="changeSection(2)" class="px-8 py-4 bg-slate-900 text-white hover:bg-slate-800 rounded-xl font-bold transition-all duration-300 flex items-center gap-2 focus-ring shadow-lg shadow-slate-900/20">
+          Iniciar Entrenamiento Técnico
+          <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7"></path>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== MICRO 2: EL CONTENIDO (10 MIN) ==================== -->
+    <!-- MOMENTO 2: Informar objetivos | MOMENTO 4: Presentar contenido | MOMENTO 5: Orientar -->
+    <section id="section-2" class="hidden transition-opacity duration-300 space-y-8">
+      
+      <!-- Encabezado de la Competencia -->
+      <div class="bg-gradient-to-r from-emerald-500 to-teal-600 p-6 rounded-2xl text-white shadow-lg space-y-2">
+        <span class="text-xs uppercase font-extrabold tracking-widest text-emerald-100">Resultado de Aprendizaje (SENA)</span>
+        <h3 class="text-xl sm:text-2xl font-bold">Realizar mantenimiento preventivo y correctivo de equipos de cómputo según manual técnico</h3>
+        <p class="text-sm text-emerald-50/90 leading-relaxed">
+          Al finalizar esta sección teórica comprenderás el uso adecuado de los insumos químicos, las herramientas de desarme y las prácticas lógicas seguras para preservar el hardware y los datos.
+        </p>
+      </div>
+
+      <!-- Organización del contenido en Pestañas (Evitar saturación) -->
+      <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+        <div class="border-b border-slate-100 bg-slate-50 flex flex-wrap" role="tablist" aria-label="Temas teóricos">
+          <button id="tab-1" onclick="switchTab(1)" class="px-6 py-4 text-sm font-bold border-b-2 border-emerald-500 text-emerald-600 focus-ring" role="tab" aria-selected="true" aria-controls="panel-1">
+            Insumos y Limpieza Física
+          </button>
+          <button id="tab-2" onclick="switchTab(2)" class="px-6 py-4 text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300 focus-ring" role="tab" aria-selected="false" aria-controls="panel-2">
+            Herramientas y ESD (Estática)
+          </button>
+          <button id="tab-3" onclick="switchTab(3)" class="px-6 py-4 text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300 focus-ring" role="tab" aria-selected="false" aria-controls="panel-3">
+            Mantenimiento Lógico
+          </button>
+        </div>
+
+        <!-- Contenido Paneles de Pestañas -->
+        <div class="p-6 sm:p-8">
+          
+          <!-- Panel 1: Insumos de Limpieza -->
+          <div id="panel-1" role="tabpanel" aria-labelledby="tab-1" class="space-y-6">
+            <h4 class="text-lg font-bold text-slate-900">Productos sugeridos y su aplicación segura:</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              
+              <!-- Insumo A -->
+              <div class="flex gap-4 p-4 rounded-xl hover:bg-slate-50 transition-colors">
+                <div class="bg-emerald-50 text-emerald-600 p-3 rounded-lg h-fit">
+                  <!-- SVG Lata de limpieza -->
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h5 class="font-bold text-slate-900">Alcohol Isopropílico</h5>
+                  <p class="text-sm text-slate-600 leading-relaxed mt-1">
+                    **Nunca uses alcohol antiséptico común (contiene agua)**. El isopropílico tiene un nivel de evaporación del 99.9%, por lo que no deja residuos húmedos conductores. Se aplica sobre placas de circuitos y contactos utilizando un paño antiestático de microfibra.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Insumo B -->
+              <div class="flex gap-4 p-4 rounded-xl hover:bg-slate-50 transition-colors">
+                <div class="bg-emerald-50 text-emerald-600 p-3 rounded-lg h-fit">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h5 class="font-bold text-slate-900">Limpiador de pantallas (Clean espumoso)</h5>
+                  <p class="text-sm text-slate-600 leading-relaxed mt-1">
+                    **Nunca apliques líquidos directamente a la pantalla**. Humedece un paño suave (tipo dulceabrigo o pañal) y pásalo suavemente. Aplicar líquido directo es la principal causa de que se filtre a los flexores del display de pantallas LED/LCD, dañándolos irreversiblemente.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Insumo C -->
+              <div class="flex gap-4 p-4 rounded-xl hover:bg-slate-50 transition-colors">
+                <div class="bg-emerald-50 text-emerald-600 p-3 rounded-lg h-fit">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.05 11H5c.55 0 1-.45 1-1V5c0-1.1.9-2 2-2h8c1.1 0 2 .9 2 2v5c0 .55.45 1 1 1h1.95c.55 0 1 .45 1 1v5c0 1.1-.9 2-2 2H8c-1.1 0-2-.9-2-2v-5c0-.55-.45-1-1-1H3.05c-.55 0-1-.45-1-1v-5c0-1.1.9-2 2-2z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h5 class="font-bold text-slate-900">Soplador o Blower / Aire Comprimido</h5>
+                  <p class="text-sm text-slate-600 leading-relaxed mt-1">
+                    Úsalo para retirar polvo acumulado. **Regla de oro:** Al soplar ventiladores (coolers), bloquéalos firmemente con un dedo o destornillador. Si giran libremente con la ráfaga de aire, pueden generar corriente inversa por inducción magnética y quemar el conector de la placa base.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Insumo D -->
+              <div class="flex gap-4 p-4 rounded-xl hover:bg-slate-50 transition-colors">
+                <div class="bg-emerald-50 text-emerald-600 p-3 rounded-lg h-fit">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h5 class="font-bold text-slate-900">Limpiador Electrónico de Contactos</h5>
+                  <p class="text-sm text-slate-600 leading-relaxed mt-1">
+                    Es un solvente de secado ultra rápido de gran penetración. Se debe aplicar en las ranuras de memoria RAM, zócalo de CPU y puertos PCI. Remueve suciedad, sulfatación y estática acumulada sin dejar películas aislantes.
+                  </p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Panel 2: Herramientas y Estática -->
+          <div id="panel-2" role="tabpanel" aria-labelledby="tab-2" class="hidden space-y-6">
+            <h4 class="text-lg font-bold text-slate-900">Herramientas y prevención de descargas electrostáticas (ESD):</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              
+              <div class="bg-slate-50 p-5 rounded-2xl border border-slate-100 space-y-3">
+                <h5 class="font-bold text-slate-900 flex items-center gap-2">
+                  <span class="bg-slate-200 text-slate-800 text-xs px-2.5 py-1 rounded-full font-extrabold">1</span>
+                  Pulsera Antiestática (ESD)
+                </h5>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Conéctala al chasis metálico del gabinete antes de tocar cualquier componente del circuito de la placa base. Esta pulsera desvía de forma segura la carga estática de tu cuerpo hacia la tierra común del equipo.
+                </p>
+              </div>
+
+              <div class="bg-slate-50 p-5 rounded-2xl border border-slate-100 space-y-3">
+                <h5 class="font-bold text-slate-900 flex items-center gap-2">
+                  <span class="bg-slate-200 text-slate-800 text-xs px-2.5 py-1 rounded-full font-extrabold">2</span>
+                  Herramientas de Precisión
+                </h5>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Destornilladores de estrella, pala o Torx. **Cuidado con los destornilladores magnetizados**: Aunque son útiles para sujetar tornillos pequeños, nunca los acerques a discos duros mecánicos o memorias EEPROM, ya que pueden alterar o corromper de forma permanente los datos almacenados magnéticamente.
+                </p>
+              </div>
+
+              <div class="bg-slate-50 p-5 rounded-2xl border border-slate-100 space-y-3 col-span-1 md:col-span-2">
+                <h5 class="font-bold text-red-700 flex items-center gap-2">
+                  <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                  </svg>
+                  Advertencia sobre las bolsas antiestáticas
+                </h5>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Al extraer módulos de memoria RAM o tarjetas PCI Express de video o red, colócalas **únicamente dentro de una bolsa antiestática**. Dejarlas sobre mesas de madera, fórmica o directamente sobre metal puede causar microfracturas dieléctricas indetectables que inutilizarán el hardware.
+                </p>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Panel 3: Mantenimiento Lógico -->
+          <div id="panel-3" role="tabpanel" aria-labelledby="tab-3" class="hidden space-y-6">
+            <h4 class="text-lg font-bold text-slate-900">Estrategias Lógicas de Optimización (Software):</h4>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              
+              <div class="border border-slate-100 p-5 rounded-xl space-y-2">
+                <div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-xs">A</div>
+                <h5 class="font-bold text-slate-900">Eliminar Temporales en Desuso</h5>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Eliminar los archivos <code class="bg-slate-100 px-1 py-0.5 rounded text-red-600">%temp%</code> de Windows, la memoria caché de navegadores y cookies agiliza la velocidad del bus y optimiza el almacenamiento inmediato de datos activos de facturación.
+                </p>
+              </div>
+
+              <div class="border border-slate-100 p-5 rounded-xl space-y-2">
+                <div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-xs">B</div>
+                <h5 class="font-bold text-slate-900">Diagnóstico de Discos</h5>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Utilizar herramientas de comprobación de errores (Chkdsk) y defragmentación en discos mecánicos (HDD) para reorganizar la estructura lógica de los datos. En SSDs (estado sólido), aplicar optimización TRIM para prolongar su vida útil.
+                </p>
+              </div>
+
+              <div class="border border-slate-100 p-5 rounded-xl space-y-2">
+                <div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-xs">C</div>
+                <h5 class="font-bold text-slate-900">Upgrade y Update Seguro</h5>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Actualizar parches de seguridad del S.O. y controladores del chipset de la placa base previene conflictos de compatibilidad física y reduce vulnerabilidades de acceso no autorizado.
+                </p>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Consejos Prácticos SENA -->
+      <div class="bg-indigo-50 border border-indigo-100 p-6 rounded-2xl flex gap-4 items-start shadow-sm">
+        <span class="text-2xl">💡</span>
+        <div class="space-y-1">
+          <h4 class="font-bold text-indigo-900">Consejo Instruccional del Instructor SENA</h4>
+          <p class="text-sm text-indigo-700 leading-relaxed">
+            "Al realizar mantenimiento preventivo, el **90% del éxito** radica en documentar cada paso. Registra siempre las especificaciones iniciales del sistema (CPU, RAM, Estado de disco) mediante el BIOS o herramientas como Piriform Speccy antes de desarmar."
+          </p>
+        </div>
+      </div>
+
+      <!-- Botones de Navegación -->
+      <div class="flex justify-between mt-8">
+        <button onclick="changeSection(1)" class="px-6 py-3 bg-slate-200 text-slate-700 hover:bg-slate-300 rounded-xl font-bold transition-colors duration-200 focus-ring">
+          Atrás: Ver Desafío
+        </button>
+        <button onclick="changeSection(3)" class="px-8 py-3 bg-slate-900 text-white hover:bg-slate-800 rounded-xl font-bold transition-all duration-300 flex items-center gap-2 focus-ring shadow-lg shadow-slate-900/10">
+          Pasar al Simulador Práctico
+          <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7"></path>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== MICRO 3: LA APLICACIÓN (10 MIN) ==================== -->
+    <!-- MOMENTO 6: Evocar el desempeño | MOMENTO 7: Proporcionar retroalimentación -->
+    <section id="section-3" class="hidden transition-opacity duration-300 space-y-6">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Simulador Interactivo de Mantenimiento</h2>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+          Ordena de forma cronológica y lógica las siguientes acciones para limpiar y optimizar de forma segura el servidor. Haz clic en las opciones en el orden correcto para acumular puntos XP.
+        </p>
+      </div>
+
+      <!-- Simulador de Mantenimiento Interactivo -->
+      <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-6 max-w-4xl mx-auto space-y-6">
+        
+        <!-- Checklist dinámico de la simulación -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="sim-grid">
+          
+          <!-- Botón de Simulación Paso 1 -->
+          <button id="sim-step-1" onclick="performSimStep(1)" class="text-left p-4 bg-slate-50 border border-slate-100 rounded-xl hover:bg-slate-100/75 transition-all duration-200 focus-ring space-y-2 group">
+            <span class="inline-block bg-slate-200 text-slate-800 text-xs font-bold px-2 py-0.5 rounded-full group-hover:bg-slate-300">Acción</span>
+            <p class="font-bold text-slate-800 text-sm">Apagar equipo, desconectar periféricos y colocarse pulsera antiestática conectada al chasis</p>
+          </button>
+
+          <!-- Botón de Simulación Paso 2 -->
+          <button id="sim-step-2" onclick="performSimStep(2)" class="text-left p-4 bg-slate-50 border border-slate-100 rounded-xl hover:bg-slate-100/75 transition-all duration-200 focus-ring space-y-2 group">
+            <span class="inline-block bg-slate-200 text-slate-800 text-xs font-bold px-2 py-0.5 rounded-full group-hover:bg-slate-300">Acción</span>
+            <p class="font-bold text-slate-800 text-sm">Destapar chasis y limpiar exceso de polvo general usando soplador (bloqueando ventiladores)</p>
+          </button>
+
+          <!-- Botón de Simulación Paso 3 -->
+          <button id="sim-step-3" onclick="performSimStep(3)" class="text-left p-4 bg-slate-50 border border-slate-100 rounded-xl hover:bg-slate-100/75 transition-all duration-200 focus-ring space-y-2 group">
+            <span class="inline-block bg-slate-200 text-slate-800 text-xs font-bold px-2 py-0.5 rounded-full group-hover:bg-slate-300">Acción</span>
+            <p class="font-bold text-slate-800 text-sm">Remover módulos de memoria RAM y limpiar sus contactos con goma de borrar limpia / limpiador electrónico</p>
+          </button>
+
+          <!-- Botón de Simulación Paso 4 -->
+          <button id="sim-step-4" onclick="performSimStep(4)" class="text-left p-4 bg-slate-50 border border-slate-100 rounded-xl hover:bg-slate-100/75 transition-all duration-200 focus-ring space-y-2 group">
+            <span class="inline-block bg-slate-200 text-slate-800 text-xs font-bold px-2 py-0.5 rounded-full group-hover:bg-slate-300">Acción</span>
+            <p class="font-bold text-slate-800 text-sm">Armar el hardware, energizar, ingresar al S.O., ejecutar Chkdsk y limpiar archivos temporales</p>
+          </button>
+
+        </div>
+
+        <!-- Indicador de Retroalimentación del Simulador -->
+        <div id="sim-feedback" class="hidden p-4 rounded-xl text-sm font-semibold text-center leading-relaxed"></div>
+
+        <!-- Panel de Estado del Servidor Simulador -->
+        <div class="bg-slate-900 rounded-xl p-4 text-white font-mono text-xs space-y-1">
+          <p class="text-emerald-400">&gt; SENA_SIMULATOR_V1_INIT_SUCCESS</p>
+          <p id="console-status-1" class="text-slate-400">&gt; Estado estática del técnico: No descargado</p>
+          <p id="console-status-2" class="text-slate-400">&gt; Chasis: Cerrado y con polvo</p>
+          <p id="console-status-3" class="text-slate-400">&gt; Memoria RAM: Pines con ligera sulfatación</p>
+          <p id="console-status-4" class="text-slate-400">&gt; Servidor lógico: Archivos temporales pendientes de borrar</p>
+        </div>
+      </div>
+
+      <!-- Botones de Navegación -->
+      <div class="flex justify-between mt-8">
+        <button onclick="changeSection(2)" class="px-6 py-3 bg-slate-200 text-slate-700 hover:bg-slate-300 rounded-xl font-bold transition-colors duration-200 focus-ring">
+          Atrás: Estudiar Teoría
+        </button>
+        <button onclick="changeSection(4)" class="px-8 py-3 bg-slate-900 text-white hover:bg-slate-800 rounded-xl font-bold transition-all duration-300 flex items-center gap-2 focus-ring shadow-lg shadow-slate-900/10">
+          Continuar a Evaluación
+          <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7"></path>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== MICRO 4: GAMIFICACIÓN Y EVALUACIÓN (5 MIN) ==================== -->
+    <!-- MOMENTO 8: Evaluar desempeño | MOMENTO 9: Mejorar retención y transferencia -->
+    <section id="section-4" class="hidden transition-opacity duration-300 space-y-6">
+      
+      <div class="text-center max-w-xl mx-auto space-y-2">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Cuestionario de Certificación Express</h2>
+        <p class="text-slate-600 text-sm">Responde correctamente las siguientes preguntas del sector productivo para conseguir la máxima puntuación y obtener tu Insignia SENA.</p>
+      </div>
+
+      <!-- Formulario de Evaluación -->
+      <div class="max-w-3xl mx-auto space-y-8 bg-white p-6 sm:p-8 rounded-3xl border border-slate-100 shadow-xl">
+        
+        <!-- Pregunta 1 -->
+        <div class="space-y-4">
+          <label class="block font-bold text-slate-900">1. ¿Por qué razón de carácter técnico está prohibido aplicar aire comprimido a un ventilador cooler sin mantenerlo retenido?</label>
+          <div class="grid grid-cols-1 gap-3">
+            <button onclick="checkQuestion(1, 'A')" class="option-btn text-left p-4 rounded-xl border border-slate-100 hover:bg-slate-50 transition text-sm text-slate-700 focus-ring" data-q="1" data-opt="A">
+              <strong>A.</strong> Porque el aire comprimido congela el rodamiento térmico del motor del cooler.
+            </button>
+            <button onclick="checkQuestion(1, 'B')" class="option-btn text-left p-4 rounded-xl border border-slate-100 hover:bg-slate-50 transition text-sm text-slate-700 focus-ring" data-q="1" data-opt="B">
+              <strong>B.</strong> Porque puede generar corriente inversa de inducción magnética y dañar la placa base.
+            </button>
+            <button onclick="checkQuestion(1, 'C')" class="option-btn text-left p-4 rounded-xl border border-slate-100 hover:bg-slate-50 transition text-sm text-slate-700 focus-ring" data-q="1" data-opt="C">
+              <strong>C.</strong> Porque altera de forma electromagnética los sectores contiguos del disco duro de estado sólido.
+            </button>
+          </div>
+          <div id="q1-feedback" class="hidden text-xs font-semibold p-3 rounded-lg mt-2"></div>
+        </div>
+
+        <hr class="border-slate-100" />
+
+        <!-- Pregunta 2 -->
+        <div class="space-y-4">
+          <label class="block font-bold text-slate-900">2. Estás preparando los insumos químicos. Tienes Alcohol Isopropílico y Alcohol Antiséptico común. ¿Cuál es la decisión técnica correcta?</label>
+          <div class="grid grid-cols-1 gap-3">
+            <button onclick="checkQuestion(2, 'A')" class="option-btn text-left p-4 rounded-xl border border-slate-100 hover:bg-slate-50 transition text-sm text-slate-700 focus-ring" data-q="2" data-opt="A">
+              <strong>A.</strong> El alcohol antiséptico común porque tiene mayor capacidad desinfectante de virus lógicos.
+            </button>
+            <button onclick="checkQuestion(2, 'B')" class="option-btn text-left p-4 rounded-xl border border-slate-100 hover:bg-slate-50 transition text-sm text-slate-700 focus-ring" data-q="2" data-opt="B">
+              <strong>B.</strong> El alcohol isopropílico pues al no tener componentes acuosos se evapora sin dejar humedad dieléctrica.
+            </button>
+            <button onclick="checkQuestion(2, 'C')" class="option-btn text-left p-4 rounded-xl border border-slate-100 hover:bg-slate-50 transition text-sm text-slate-700 focus-ring" data-q="2" data-opt="C">
+              <strong>C.</strong> Mezclar ambos alcoholes en partes iguales para potenciar su rendimiento solvente sobre cobre.
+            </button>
+          </div>
+          <div id="q2-feedback" class="hidden text-xs font-semibold p-3 rounded-lg mt-2"></div>
+        </div>
+
+        <hr class="border-slate-100" />
+
+        <!-- Pregunta 3 -->
+        <div class="space-y-4">
+          <label class="block font-bold text-slate-900">3. Si vas a extraer un módulo de memoria RAM de la placa base, ¿cuál es el protocolo preventivo prioritario?</label>
+          <div class="grid grid-cols-1 gap-3">
+            <button onclick="checkQuestion(3, 'A')" class="option-btn text-left p-4 rounded-xl border border-slate-100 hover:bg-slate-50 transition text-sm text-slate-700 focus-ring" data-q="3" data-opt="A">
+              <strong>A.</strong> Utilizar guantes de látex domésticos y depositar la RAM en una superficie de metal pintado.
+            </button>
+            <button onclick="checkQuestion(3, 'B')" class="option-btn text-left p-4 rounded-xl border border-slate-100 hover:bg-slate-50 transition text-sm text-slate-700 focus-ring" data-q="3" data-opt="B">
+              <strong>B.</strong> Utilizar la pulsera antiestática conectada a tierra y dejar la RAM sobre una mesa de madera húmeda.
+            </button>
+            <button onclick="checkQuestion(3, 'C')" class="option-btn text-left p-4 rounded-xl border border-slate-100 hover:bg-slate-50 transition text-sm text-slate-700 focus-ring" data-q="3" data-opt="C">
+              <strong>C.</strong> Conectar la pulsera ESD, extraer el módulo y depositarlo de forma inmediata dentro de una bolsa antiestática.
+            </button>
+          </div>
+          <div id="q3-feedback" class="hidden text-xs font-semibold p-3 rounded-lg mt-2"></div>
+        </div>
+
+        <!-- Botón de Entrega de Resultados -->
+        <div class="pt-4 flex justify-center">
+          <button onclick="submitExam()" class="px-10 py-4 bg-emerald-500 hover:bg-emerald-600 text-white rounded-2xl font-extrabold text-lg transition-all duration-300 shadow-xl shadow-emerald-500/25 focus-ring">
+            Entregar Evaluación y Verificar Estado
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Botón de Navegación de sección -->
+      <div class="flex justify-start max-w-3xl mx-auto">
+        <button onclick="changeSection(3)" class="px-6 py-3 bg-slate-200 text-slate-700 hover:bg-slate-300 rounded-xl font-bold transition-colors duration-200 focus-ring">
+          Atrás: Reintentar Simulador
+        </button>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-slate-950 text-slate-400 py-8 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 text-center space-y-2">
+      <p class="text-sm">
+        <strong>Guía Interactiva Autocontenida de Microaprendizaje SENA</strong>
+      </p>
+      <p class="text-xs">
+        Diseñado bajo directrices de DUA, WCAG 2.1 e integración pedagógica de Robert Gagné. Año 2026.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL DE CONFETI E INSIGNIA DIGITAL ==================== -->
+  <div id="badge-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-8 max-w-sm w-full text-center border border-slate-100 shadow-2xl relative space-y-6 transform transition-all duration-500 scale-95 opacity-0" id="badge-modal-content">
+      
+      <!-- Icono de corona y destellos -->
+      <div class="mx-auto w-24 h-24 bg-yellow-100 text-yellow-500 rounded-full flex items-center justify-center shadow-lg shadow-yellow-500/10">
+        <svg class="w-12 h-12" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"></path>
+        </svg>
+      </div>
+
+      <div class="space-y-2">
+        <span class="text-xs uppercase tracking-widest text-emerald-500 font-extrabold">¡RETO SUPERADO!</span>
+        <h3 class="text-2xl font-black text-slate-900">Insignia Profesional</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Has demostrado idoneidad absoluta de acuerdo al manual técnico de mantenimiento SENA, operando con seguridad ESD física y lógica.
+        </p>
+      </div>
+
+      <!-- Insignia Gráfica SENA -->
+      <div class="border-2 border-dashed border-emerald-500 p-4 rounded-2xl bg-emerald-50/50">
+        <span class="text-xs font-bold text-emerald-800 uppercase tracking-widest block mb-1">COMPETENCIA DEMOSTRADA</span>
+        <span class="text-lg font-black text-slate-800 block">Soporte Tecnológico de Cómputo</span>
+      </div>
+
+      <!-- Botones del Modal -->
+      <div class="flex gap-2">
+        <button onclick="closeBadgeModal()" class="w-full py-3 bg-slate-950 text-white rounded-xl font-bold text-sm hover:bg-slate-900 transition-colors focus-ring">
+          Entendido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LÓGICA DE CONTROL (JAVASCRIPT) ==================== -->
+  <script>
+    // Variables globales de estado pedagógico y gamificación
+    let currentSection = 1;
+    let totalScore = 0;
+    
+    // Variables de progreso de cuestionario
+    let userAnswers = { 1: null, 2: null, 3: null };
+    const correctAnswers = { 1: 'B', 2: 'B', 3: 'C' };
+
+    // Estado del simulador interactivo (Paso actual esperado del 1 al 4)
+    let currentSimStepExpected = 1;
+
+    // Ejecuta al iniciar para posicionar el estado visual correcto
+    window.addEventListener('load', () => {
+      updateProgress();
+    });
+
+    // Control de navegación entre micro-secciones (Navegación fluida)
+    function changeSection(sectionIndex) {
+      // Ocultar sección actual
+      document.getElementById(`section-${currentSection}`).classList.add('hidden');
+      
+      // Desactivar estilo del botón anterior
+      const prevBtn = document.getElementById(`btn-sec-${currentSection}`);
+      prevBtn.className = "w-full py-3 px-4 rounded-xl font-bold text-sm transition-all duration-300 focus-ring flex items-center justify-center gap-2 bg-slate-100 text-slate-600 hover:bg-slate-200/75";
+      prevBtn.querySelector('span').className = "w-5 h-5 rounded-full bg-slate-300 flex items-center justify-center text-xs";
+
+      // Mostrar nueva sección
+      document.getElementById(`section-${sectionIndex}`).classList.remove('hidden');
+      
+      // Activar nuevo estilo del botón seleccionado
+      const newBtn = document.getElementById(`btn-sec-${sectionIndex}`);
+      newBtn.className = "w-full py-3 px-4 rounded-xl font-bold text-sm transition-all duration-300 focus-ring flex items-center justify-center gap-2 bg-emerald-500 text-white shadow-md shadow-emerald-500/10";
+      newBtn.querySelector('span').className = "w-5 h-5 rounded-full bg-white/20 flex items-center justify-center text-xs";
+
+      currentSection = sectionIndex;
+      updateProgress();
+    }
+
+    // Actualiza la barra de progreso de la sesión de 30 min superior de manera responsiva e interactiva
+    function updateProgress() {
+      const progressBar = document.getElementById('session-progress-bar');
+      const progressPercentage = (currentSection / 4) * 100;
+      progressBar.style.width = `${progressPercentage}%`;
+    }
+
+    // Lógica para cambiar de pestañas en la sección teórica (MOMENTO 4: Evitar sobrecarga de memoria de trabajo)
+    function switchTab(tabIndex) {
+      // Ocultar todos los paneles y remover clases activas de pestañas
+      for (let i = 1; i <= 3; i++) {
+        document.getElementById(`panel-${i}`).classList.add('hidden');
+        const tabBtn = document.getElementById(`tab-${i}`);
+        tabBtn.className = "px-6 py-4 text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300 focus-ring";
+        tabBtn.setAttribute('aria-selected', 'false');
+      }
+
+      // Mostrar panel activo y aplicar estilo a pestaña seleccionada
+      document.getElementById(`panel-${tabIndex}`).classList.remove('hidden');
+      const activeTabBtn = document.getElementById(`tab-${tabIndex}`);
+      activeTabBtn.className = "px-6 py-4 text-sm font-bold border-b-2 border-emerald-500 text-emerald-600 focus-ring";
+      activeTabBtn.setAttribute('aria-selected', 'true');
+    }
+
+    // Lógica del simulador interactivo paso a paso (MOMENTO 6 y 7: Oportunidad de desempeño + Retroalimentación de proceso)
+    function performSimStep(stepIndex) {
+      const feedbackDiv = document.getElementById('sim-feedback');
+      feedbackDiv.classList.remove('hidden');
+
+      if (stepIndex === currentSimStepExpected) {
+        // Ejecución correcta
+        if (stepIndex === 1) {
+          // Paso 1 completado
+          document.getElementById('sim-step-1').className = "text-left p-4 bg-emerald-50 border border-emerald-200 rounded-xl space-y-2 cursor-default";
+          document.getElementById('console-status-1').className = "text-emerald-400";
+          document.getElementById('console-status-1').innerHTML = "&gt; Estado estática del técnico: Seguro (Pulsera conectada)";
+          
+          feedbackDiv.className = "p-4 rounded-xl text-sm font-semibold text-center leading-relaxed bg-emerald-100 text-emerald-800";
+          feedbackDiv.innerHTML = "¡Excelente! Has descargado la energía estática de tu cuerpo de forma segura. El hardware está a salvo de descargas electrostáticas (ESD).";
+          
+          addXP(10);
+          currentSimStepExpected = 2;
+        } 
+        else if (stepIndex === 2) {
+          // Paso 2 completado
+          document.getElementById('sim-step-2').className = "text-left p-4 bg-emerald-50 border border-emerald-200 rounded-xl space-y-2 cursor-default";
+          document.getElementById('console-status-2').className = "text-emerald-400";
+          document.getElementById('console-status-2').innerHTML = "&gt; Chasis: Abierto e higienizado de partículas";
+          
+          feedbackDiv.className = "p-4 rounded-xl text-sm font-semibold text-center leading-relaxed bg-emerald-100 text-emerald-800";
+          feedbackDiv.innerHTML = "¡Excelente procedimiento! Bloquear los ventiladores mientras usas la sopladora evita la inducción de corriente inversa en la placa madre.";
+          
+          addXP(15);
+          currentSimStepExpected = 3;
+        } 
+        else if (stepIndex === 3) {
+          // Paso 3 completado
+          document.getElementById('sim-step-3').className = "text-left p-4 bg-emerald-50 border border-emerald-200 rounded-xl space-y-2 cursor-default";
+          document.getElementById('console-status-3').className = "text-emerald-400";
+          document.getElementById('console-status-3').innerHTML = "&gt; Memoria RAM: Limpia y reinstalada en ranura original";
+          
+          feedbackDiv.className = "p-4 rounded-xl text-sm font-semibold text-center leading-relaxed bg-emerald-100 text-emerald-800";
+          feedbackDiv.innerHTML = "¡Paso completado de forma impecable! La limpieza de pines con limpiador electrónico o goma remueve la sulfatación que impedía el correcto contacto dieléctrico.";
+          
+          addXP(15);
+          currentSimStepExpected = 4;
+        } 
+        else if (stepIndex === 4) {
+          // Paso 4 completado
+          document.getElementById('sim-step-4').className = "text-left p-4 bg-emerald-50 border border-emerald-200 rounded-xl space-y-2 cursor-default";
+          document.getElementById('console-status-4').className = "text-emerald-400";
+          document.getElementById('console-status-4').innerHTML = "&gt; Servidor lógico: Archivos basura eliminados y disco optimizado";
+          
+          feedbackDiv.className = "p-4 rounded-xl text-sm font-semibold text-center leading-relaxed bg-emerald-100 text-emerald-800";
+          feedbackDiv.innerHTML = "¡Simulación culminada con éxito total! El servidor se encuentra operando físicamente refrigerado (42°C) y optimizado lógicamente.";
+          
+          addXP(20);
+          currentSimStepExpected = 5; // Simulación completada
+        }
+      } else {
+        // El usuario hizo clic en un paso fuera de secuencia o incorrecto de acuerdo al manual del técnico
+        feedbackDiv.className = "p-4 rounded-xl text-sm font-semibold text-center leading-relaxed bg-red-100 text-red-800";
+        if (currentSimStepExpected === 1) {
+          feedbackDiv.innerHTML = "❌ ¡ERROR CRÍTICO! Intentas desarmar o soplar el equipo con el chasis cerrado, o energizado y sin pulsera antiestática. Podrías quemar el hardware por estática (ESD) o sufrir un choque eléctrico.";
+        } else if (currentSimStepExpected === 2) {
+          feedbackDiv.innerHTML = "❌ ¡ERROR DE ORDEN! No debes remover componentes o tarjetas de expansión si el chasis de la CPU sigue lleno de polvo acumulado, pues este se filtrará a los sockets.";
+        } else if (currentSimStepExpected === 3) {
+          feedbackDiv.innerHTML = "❌ ¡ERROR DE SECUENCIA! Antes de proceder con la reinstalación del hardware o la optimización lógica, debes retirar la RAM de los bancos DIMM para realizar su correcta higienización con limpiador dieléctrico.";
+        } else {
+          feedbackDiv.innerHTML = "❌ ¡ERROR DE PROCESO! El mantenimiento lógico de temporales y discos sólo se ejecuta una vez que el hardware ha sido cerrado de forma física segura y se encuentra en estado POST correcto.";
+        }
+      }
+    }
+
+    // Agrega puntos de experiencia XP al total de forma controlada
+    function addXP(amount) {
+      if (totalScore + amount <= 100) {
+        totalScore += amount;
+        document.getElementById('score-val').innerText = totalScore;
+      }
+    }
+
+    // Guarda la selección de opciones de evaluación
+    function checkQuestion(qIndex, optionLetter) {
+      userAnswers[qIndex] = optionLetter;
+      
+      // Actualizar estado de visualización de los botones de la pregunta correspondiente
+      const qButtons = document.querySelectorAll(`button[data-q="${qIndex}"]`);
+      qButtons.forEach(btn => {
+        const btnOpt = btn.getAttribute('data-opt');
+        if (btnOpt === optionLetter) {
+          // Activar botón seleccionado
+          btn.className = "option-btn text-left p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50/50 text-sm text-slate-800 focus-ring font-semibold";
+        } else {
+          // Restaurar otros botones
+          btn.className = "option-btn text-left p-4 rounded-xl border border-slate-100 hover:bg-slate-50 transition text-sm text-slate-700 focus-ring";
+        }
+      });
+    }
+
+    // Lógica para procesar la evaluación (MOMENTO 8: Evaluar desempeño)
+    function submitExam() {
+      let earnedExamPoints = 0;
+      let allCorrect = true;
+
+      for (let i = 1; i <= 3; i++) {
+        const feedbackDiv = document.getElementById(`q${i}-feedback`);
+        feedbackDiv.classList.remove('hidden');
+
+        if (userAnswers[i] === correctAnswers[i]) {
+          earnedExamPoints += 13.33; // ~40 puntos máximo de cuestionario
+          feedbackDiv.className = "text-xs font-semibold p-3 rounded-lg mt-2 bg-emerald-100 text-emerald-800";
+          feedbackDiv.innerHTML = "¡Excelente! Has dominado el concepto técnico de forma perfecta.";
+        } else {
+          allCorrect = false;
+          feedbackDiv.className = "text-xs font-semibold p-3 rounded-lg mt-2 bg-red-100 text-red-800";
+          if (i === 1) {
+            feedbackDiv.innerHTML = "Incorrecto. Pista: Los ventiladores actúan como pequeños dinamos o generadores cuando giran con ráfagas externas de aire comprimido.";
+          } else if (i === 2) {
+            feedbackDiv.innerHTML = "Incorrecto. Pista: El alcohol de farmacia común contiene hasta un 30% de agua destilada, lo cual resulta altamente conductivo y corrosivo para circuitos.";
+          } else {
+            feedbackDiv.innerHTML = "Incorrecto. Pista: Siempre debes mitigar el riesgo electrostático humano y de ambiente utilizando pulsera y bolsas de protección dieléctrica.";
+          }
+        }
+      }
+
+      // Sumamos puntaje al total si no se han sumado antes
+      if (allCorrect) {
+        addXP(40); // Otorgar los últimos 40 puntos para llegar al 100% de la competencia
+      }
+
+      // Validación para desbloquear insignia digital
+      if (totalScore >= 100) {
+        openBadgeModal();
+      } else {
+        // Alerta de que faltan puntos o hay errores
+        alert("Evaluación procesada. Completa de forma correcta tanto el simulador paso a paso como las respuestas del cuestionario para obtener los 100 XP requeridos para la insignia técnica del SENA.");
+      }
+    }
+
+    // Abre el modal de la Insignia de competencia de forma elegante (MOMENTO 9: Mejorar retención y transferencia)
+    function openBadgeModal() {
+      const modal = document.getElementById('badge-modal');
+      const content = document.getElementById('badge-modal-content');
+      
+      modal.classList.remove('hidden');
+      setTimeout(() => {
+        content.classList.remove('scale-95', 'opacity-0');
+        content.classList.add('scale-100', 'opacity-100');
+      }, 50);
+    }
+
+    // Cierra el modal de forma fluida
+    function closeBadgeModal() {
+      const modal = document.getElementById('badge-modal');
+      const content = document.getElementById('badge-modal-content');
+      
+      content.classList.remove('scale-100', 'opacity-100');
+      content.classList.add('scale-95', 'opacity-0');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+      }, 500);
+    }
+  </script>
+</body>
+</html>
